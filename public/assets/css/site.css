@@ -608,6 +608,7 @@ button { cursor: pointer; }
 .uu-dai h2 a:hover { text-decoration: underline; }
 .uu-dai__ngay { font-size: 1.1875rem; font-weight: 800; color: var(--accent-text); }
 .uu-dai__mo-ta { color: var(--muted); max-width: 36em; }
+.uu-dai__dk { font-size: .9375rem; font-weight: 600; max-width: 40em; }
 .uu-dai__nut { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 
 @media (max-width: 860px) {

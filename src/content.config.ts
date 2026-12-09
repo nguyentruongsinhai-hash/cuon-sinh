@@ -20,6 +20,8 @@ const blog = defineCollection({
 				loai: z.enum(['tin-tuc', 'khuyen-mai']).default('tin-tuc'),
 				batDau: z.coerce.date().optional(),
 				ketThuc: z.coerce.date().optional(),
+				/** Điều kiện tóm tắt một dòng, hiện trên thẻ ưu đãi ở trang chủ (chi tiết viết trong bài) */
+				dieuKien: z.string().optional(),
 			})
 			.refine((d) => d.loai !== 'khuyen-mai' || (d.batDau && d.ketThuc), {
 				message: "Bài ưu đãi (loai: 'khuyen-mai') phải có batDau và ketThuc",

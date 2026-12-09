@@ -41,6 +41,7 @@ const uuDai = uuDaiConHan(await getCollection('blog'));
 									</h2>
 									<p class="uu-dai__ngay">{khoangNgay(d.batDau, d.ketThuc)}</p>
 									<p class="uu-dai__mo-ta">{d.description}</p>
+									{d.dieuKien && <p class="uu-dai__dk">{d.dieuKien}</p>}
 									<div class="uu-dai__nut">
 										<a class="btn btn--primary" href={linkDatBanUuDai(d.title)}>
 											Đặt bàn nhận ưu đãi

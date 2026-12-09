@@ -66,6 +66,30 @@ test("bài ưu đãi gọi lẩu lớn tặng gà chiên mắm: đúng ngày, đ
     assert.match(mon[ten].ghiChu, /Nồi lớn/, ten + " không còn là nồi lớn");
     assert.match(bai, new RegExp("\\| " + ten + "\\s*\\|[^\\n]*\\| " + giaVN(mon[ten].gia).replace(".", "\\.") + " \\|"), "giá " + ten + " trong bài lệch thực đơn");
   }
+  // Chủ quán chốt 9/12/2026: món tặng là đúng đĩa Gà ta chiên mắm Sài Gòn trên thực đơn
+  const ga = mon["Gà ta chiên mắm Sài Gòn"];
+  assert.ok(ga, "thực đơn không còn món Gà ta chiên mắm Sài Gòn");
+  const triGia = "Gà ta chiên mắm Sài Gòn trị giá " + giaVN(ga.gia);
+  assert.ok(fm.description.includes(triGia), "mô tả bài phải ghi: " + triGia);
+  assert.ok(bai.includes("Gà ta chiên mắm Sài Gòn**, trị giá " + giaVN(ga.gia)), "giá trị món tặng trong bài lệch thực đơn");
+});
+
+// Chủ quán chốt 9/12/2026: tặng theo từng nồi, không tặng lẩu trong combo,
+// không áp dụng mang về, không cộng dồn ưu đãi khác. Thiếu dòng nào là khách cãi ở bàn.
+test("bài ưu đãi gà chiên mắm ghi đủ điều kiện chủ quán đã chốt", () => {
+  const fm = frontmatter("goi-lau-lon-tang-ga-chien-mam.md");
+  const bai = read("src", "content", "blog", "goi-lau-lon-tang-ga-chien-mam.md");
+  for (const dong of [
+    "Gọi bao nhiêu nồi lớn, quán tặng bấy nhiêu đĩa gà.",
+    "Nồi bé và lẩu nằm trong combo không được tặng.",
+    "Chỉ áp dụng khi ăn tại quán, không áp dụng đơn mang về.",
+    "Không cộng dồn với các ưu đãi khác.",
+  ]) assert.ok(bai.includes(dong), "bài thiếu điều kiện: " + dong);
+  // Thẻ ở trang chủ (chỗ khách bấm đặt bàn) cũng phải thấy điều kiện chính
+  assert.match(fm.dieuKien, /ăn tại quán/i);
+  assert.match(fm.dieuKien, /combo/);
+  assert.match(fm.dieuKien, /không cộng dồn/);
+  assert.match(read("src", "components", "UuDaiTrangChu.astro"), /d\.dieuKien && <p class="uu-dai__dk">/);
 });
 
 test("bài ưu đãi bắt buộc có ngày bắt đầu và kết thúc", () => {

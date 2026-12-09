@@ -28,12 +28,13 @@ Dựng bằng [Astro](https://astro.build) (mẫu blog) và chạy trên Cloudfl
 ## Đăng tin, ưu đãi
 
 Mỗi bài là một file `.md` trong `src/content/blog/`, hiện ở mục Tin tức (`/blog/`).
-Ảnh bài (poster) để trong `src/assets/tin-tuc/`. Bài ưu đãi thêm ba dòng vào phần đầu file:
+Ảnh bài (poster) để trong `src/assets/tin-tuc/`. Bài ưu đãi thêm các dòng sau vào phần đầu file:
 
 ```yaml
 loai: 'khuyen-mai'
 batDau: '2026-12-10'   # ngày bắt đầu, tính cả ngày này
 ketThuc: '2026-12-20'  # ngày kết thúc, tính cả ngày này
+dieuKien: 'Ăn tại quán, không cộng dồn ưu đãi khác.'  # không bắt buộc, hiện trên thẻ trang chủ
 ```
 
 Có hai ngày đó thì trang chủ tự hiện thẻ ưu đãi (nút "Đặt bàn nhận ưu đãi" ghi sẵn tên
