@@ -1,0 +1,60 @@
+---
+// Thẻ ưu đãi ở trang chủ, ngay dưới khối đầu trang. Lấy từ các bài ưu đãi trong mục
+// Tin tức (loai: 'khuyen-mai') còn hạn lúc dựng trang. Trang dựng sẵn nên site.js
+// tính lại theo ngày thật của khách: chương trình hết hạn thì thẻ tự ẩn, không cần
+// đưa web lên lại. Không còn ưu đãi nào thì khối này không hiện.
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { khoangNgay, linkDatBanUuDai, ngayISO, uuDaiConHan } from '../lib/tin-tuc.mjs';
+
+const uuDai = uuDaiConHan(await getCollection('blog'));
+---
+
+{
+	uuDai.length > 0 && (
+		<section class="sec sec--uu-dai" id="uu-dai" aria-label="Ưu đãi đang có">
+			<div class="wrap">
+				<ul class="uu-dai-ds">
+					{uuDai.map((b) => {
+						const d = b.data;
+						const link = `/blog/${b.id}/`;
+						return (
+							<li
+								class="uu-dai"
+								data-uu-dai
+								data-an-khi-het
+								data-bat-dau={ngayISO(d.batDau)}
+								data-ket-thuc={ngayISO(d.ketThuc)}
+							>
+								{d.heroImage && (
+									<a class="uu-dai__anh" href={link} tabindex="-1" aria-hidden="true">
+										<Image width={560} src={d.heroImage} alt="" />
+									</a>
+								)}
+								<div class="uu-dai__body">
+									<p class="uu-dai__nhan">
+										<span class="chip chip--uu-dai">Ưu đãi</span>
+										<span class="uu-dai__tt" hidden />
+									</p>
+									<h2>
+										<a href={link}>{d.title}</a>
+									</h2>
+									<p class="uu-dai__ngay">{khoangNgay(d.batDau, d.ketThuc)}</p>
+									<p class="uu-dai__mo-ta">{d.description}</p>
+									<div class="uu-dai__nut">
+										<a class="btn btn--primary" href={linkDatBanUuDai(d.title)}>
+											Đặt bàn nhận ưu đãi
+										</a>
+										<a class="btn btn--ghost" href={link}>
+											Xem chi tiết
+										</a>
+									</div>
+								</div>
+							</li>
+						);
+					})}
+				</ul>
+			</div>
+		</section>
+	)
+}

@@ -1,22 +1,44 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import { HOTLINE, HOTLINE_TEL } from '../consts';
+import { khoangNgay, linkDatBanUuDai, ngayISO } from '../lib/tin-tuc.mjs';
 import Base from './Base.astro';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, heroAlt = '', loai, batDau, ketThuc } = Astro.props;
+const uuDai = loai === 'khuyen-mai' && batDau && ketThuc;
+// Poster ưu đãi thường là ảnh dọc, chữ nằm khắp ảnh: hiện nguyên ảnh, không cắt ngang như ảnh bìa.
+const anhDoc = heroImage && heroImage.height > heroImage.width;
+// Ảnh chia sẻ lên Facebook, Zalo: dùng chính ảnh đầu bài, xuất JPG cho mọi ứng dụng đọc được.
+const anhChiaSe = heroImage ? (await getImage({ src: heroImage, width: 1080, format: 'jpg' })).src : undefined;
+const datBan = uuDai ? linkDatBanUuDai(title) : '/#dat-ban';
 ---
 
-<Base title={title} description={description} ogType="article" capCha={[{ ten: 'Tin tức', path: '/blog/' }]}>
+<Base
+	title={title}
+	description={description}
+	ogType="article"
+	image={anhChiaSe}
+	imageAlt={heroAlt || undefined}
+	capCha={[{ ten: 'Tin tức', path: '/blog/' }]}
+>
 	<article class="article">
 		<header class="page-head wrap wrap--narrow">
-			<p class="eyebrow"><a href="/blog/">Tin tức</a></p>
+			<p class="eyebrow"><a href="/blog/">{uuDai ? 'Ưu đãi' : 'Tin tức'}</a></p>
 			<h1>{title}</h1>
+			{
+				uuDai && (
+					<p class="uu-dai-han" data-uu-dai data-bat-dau={ngayISO(batDau)} data-ket-thuc={ngayISO(ketThuc)}>
+						<span class="uu-dai-han__ngay">Áp dụng {khoangNgay(batDau, ketThuc)}</span>
+						<span class="uu-dai__tt" hidden />
+					</p>
+				)
+			}
 			<p class="page-head__meta">
-				<FormattedDate date={pubDate} />
+				Đăng <FormattedDate date={pubDate} />
 				{
 					updatedDate && (
 						<span>
@@ -28,11 +50,16 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 			</p>
 		</header>
 		{
-			heroImage && (
-				<div class="wrap article__hero">
-					<Image width={1160} height={580} src={heroImage} alt="" />
-				</div>
-			)
+			heroImage &&
+				(anhDoc ? (
+					<div class="wrap article__hero article__hero--doc">
+						<Image width={640} src={heroImage} alt={heroAlt} loading="eager" />
+					</div>
+				) : (
+					<div class="wrap article__hero">
+						<Image width={1160} height={580} src={heroImage} alt={heroAlt} />
+					</div>
+				))
 		}
 		<div class="wrap wrap--narrow prose">
 			<slot />
@@ -40,10 +67,10 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 		<aside class="wrap wrap--narrow">
 			<div class="cta-box">
 				<div>
-					<h2>Ghé Cuốn Sinh một bữa?</h2>
+					<h2>{uuDai ? 'Đặt bàn nhận ưu đãi' : 'Ghé Cuốn Sinh một bữa?'}</h2>
 					<p>Đặt bàn trước để quán xếp chỗ, hoặc gọi <a href={HOTLINE_TEL}>{HOTLINE}</a>.</p>
 				</div>
-				<a class="btn btn--primary" href="/#dat-ban">Đặt bàn</a>
+				<a class="btn btn--primary" href={datBan}>Đặt bàn</a>
 			</div>
 		</aside>
 	</article>

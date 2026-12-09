@@ -4,17 +4,18 @@ import { getCollection } from 'astro:content';
 import FormattedDate from '../../components/FormattedDate.astro';
 import { FACEBOOK_URL } from '../../consts';
 import Base from '../../layouts/Base.astro';
+import { khoangNgay, ngayISO } from '../../lib/tin-tuc.mjs';
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 ---
 
-<Base title="Tin tức" description="Tin tức, món mới và hướng dẫn từ nhà hàng Cuốn Sinh.">
+<Base title="Tin tức và ưu đãi" description="Chương trình ưu đãi, món mới và tin tức từ nhà hàng Cuốn Sinh, Thanh Xuân, Hà Nội.">
 	<header class="page-head wrap">
-		<p class="eyebrow">Tin tức</p>
+		<p class="eyebrow">Tin tức và ưu đãi</p>
 		<h1>Chuyện ở Cuốn Sinh</h1>
-		<p class="lead">Món mới, ưu đãi và những điều nên biết trước khi ghé quán.</p>
+		<p class="lead">Ưu đãi, món mới và những điều nên biết trước khi ghé quán.</p>
 	</header>
 
 	<section class="sec sec--tight">
@@ -22,25 +23,47 @@ const posts = (await getCollection('blog')).sort(
 			{
 				posts.length > 0 ? (
 					<ul class="posts">
-						{posts.map((post) => (
-							<li>
-								<a class="post-card" href={`/blog/${post.id}/`}>
-									{post.data.heroImage && (
-										<div class="post-card__img">
-											<Image width={720} height={405} src={post.data.heroImage} alt="" />
+						{posts.map((post) => {
+							const d = post.data;
+							const uuDai = d.loai === 'khuyen-mai' && d.batDau && d.ketThuc;
+							const anhDoc = d.heroImage && d.heroImage.height > d.heroImage.width;
+							return (
+								<li>
+									<a class="post-card" href={`/blog/${post.id}/`}>
+										{d.heroImage && (
+											<div class:list={['post-card__img', anhDoc && 'post-card__img--doc']}>
+												{anhDoc ? (
+													<Image width={560} src={d.heroImage} alt="" />
+												) : (
+													<Image width={720} height={405} src={d.heroImage} alt="" />
+												)}
+											</div>
+										)}
+										<div class="post-card__body">
+											{uuDai ? (
+												<p
+													class="post-card__date"
+													data-uu-dai
+													data-bat-dau={ngayISO(d.batDau)}
+													data-ket-thuc={ngayISO(d.ketThuc)}
+												>
+													<span class="chip chip--uu-dai">Ưu đãi</span>
+													<span>{khoangNgay(d.batDau, d.ketThuc)}</span>
+													<span class="uu-dai__tt" hidden />
+												</p>
+											) : (
+												<p class="post-card__date">
+													<FormattedDate date={d.pubDate} />
+												</p>
+											)}
+											<h2>{d.title}</h2>
+											<p>{d.description}</p>
+											<span class="link">{uuDai ? 'Xem chi tiết ưu đãi' : 'Đọc bài'}</span>
 										</div>
-									)}
-									<div class="post-card__body">
-										<p class="post-card__date">
-											<FormattedDate date={post.data.pubDate} />
-										</p>
-										<h2>{post.data.title}</h2>
-										<p>{post.data.description}</p>
-										<span class="link">Đọc bài</span>
-									</div>
-								</a>
-							</li>
-						))}
+									</a>
+								</li>
+							);
+						})}
 					</ul>
 				) : (
 					<div class="empty">
