@@ -580,6 +580,47 @@ button { cursor: pointer; }
 .cta-box p { margin-top: 6px; color: var(--muted); }
 .cta-box p a { color: var(--primary); font-weight: 700; }
 
+/* ============ ƯU ĐÃI: thẻ ở trang chủ, nhãn ở mục Tin tức và đầu bài ============ */
+/* Poster ưu đãi là ảnh dọc, chữ nằm khắp ảnh: đầu bài hiện nguyên ảnh, thẻ bài thì cắt lấy phần trên (chỗ có tiêu đề) */
+.article__hero--doc img { width: min(100%, 560px); margin-inline: auto; }
+.post-card__img--doc img { object-position: top; }
+.post-card__date[data-uu-dai] { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+
+.chip--uu-dai { background: var(--accent-text); color: var(--bg); }
+.uu-dai__tt { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--text); font-size: .75rem; font-weight: 700; letter-spacing: .02em; line-height: 1.5; }
+.uu-dai__tt[hidden] { display: none; }
+.uu-dai__tt.is-dang { background: var(--primary-soft); color: var(--primary); }
+.uu-dai__tt.is-dang::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 1.8s ease-in-out infinite; }
+.uu-dai__tt.is-het { color: var(--muted); }
+
+.uu-dai-han { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; }
+.uu-dai-han__ngay { font-size: 1.125rem; font-weight: 800; color: var(--accent-text); }
+
+.sec--uu-dai { padding: 56px 0 0; }
+.uu-dai-ds { display: grid; gap: 22px; }
+.uu-dai { display: grid; grid-template-columns: minmax(200px, 280px) 1fr; gap: 40px; align-items: center; padding: 22px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: var(--radius); transition: background-color .25s ease; }
+.uu-dai[hidden] { display: none; }
+.uu-dai__anh img { width: 100%; height: auto; border-radius: var(--radius-sm); }
+.uu-dai__body { display: grid; justify-items: start; gap: 10px; }
+.uu-dai__nhan { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.uu-dai h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.2; }
+.uu-dai h2 a { color: inherit; text-decoration: none; }
+.uu-dai h2 a:hover { text-decoration: underline; }
+.uu-dai__ngay { font-size: 1.1875rem; font-weight: 800; color: var(--accent-text); }
+.uu-dai__mo-ta { color: var(--muted); max-width: 36em; }
+.uu-dai__dk { font-size: .9375rem; font-weight: 600; max-width: 40em; }
+.uu-dai__nut { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+@media (max-width: 860px) {
+  .sec--uu-dai { padding-top: 40px; }
+  .uu-dai { grid-template-columns: 1fr; gap: 18px; padding: 16px; }
+  .uu-dai__anh img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+}
+@media (max-width: 520px) {
+  .uu-dai__nut { width: 100%; }
+  .uu-dai__nut .btn { flex: 1 1 100%; }
+}
+
 /* ============ TRANG THỰC ĐƠN ============ */
 /* Thanh nhóm món dính dưới đầu trang, vuốt ngang trên điện thoại */
 .mnav { position: sticky; top: var(--top-h); z-index: 30; margin-top: 28px; background: var(--bg); border-block: 1px solid var(--line); transition: background-color .25s ease; }

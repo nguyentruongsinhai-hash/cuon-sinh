@@ -5,6 +5,7 @@ import AnhKhongGian from '../components/AnhKhongGian.astro';
 import Base from '../layouts/Base.astro';
 import TheCombo from '../components/TheCombo.astro';
 import TheMon from '../components/TheMon.astro';
+import UuDaiTrangChu from '../components/UuDaiTrangChu.astro';
 import DongLienHe from '../components/DongLienHe.astro';
 import { MESSENGER_URL } from '../consts';
 import { goiLd, nhaHangLd, webSiteLd } from '../lib/schema.mjs';
@@ -56,6 +57,9 @@ const ld = goiLd(nhaHangLd(Astro.site), webSiteLd(Astro.site));
     </ul>
   </div>
 </section>
+
+<!-- ============ ƯU ĐÃI: chỉ hiện khi mục Tin tức có chương trình còn hạn ============ -->
+<UuDaiTrangChu />
 
 <!-- ============ 2. BỐN TRỤ CỘT ============ -->
 <section class="sec" aria-labelledby="h-tru-cot">

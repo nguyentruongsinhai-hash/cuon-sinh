@@ -183,6 +183,24 @@
     $$(".mgroup").forEach((g) => io3.observe(g));
   }
 
+  /* ---------- Ưu đãi: Sắp diễn ra / Đang diễn ra / Đã kết thúc, theo ngày ở Việt Nam ---------- */
+  // Trang dựng sẵn lúc đưa web lên, nên trạng thái tính lại ở đây theo ngày thật của khách,
+  // cùng cách tính với trangThaiUuDai trong src/lib/tin-tuc.mjs (so chuỗi "YYYY-MM-DD",
+  // tính cả ngày đầu và ngày cuối). Thẻ ở trang chủ (data-an-khi-het) tự ẩn khi hết hạn.
+  const TT_UU_DAI = { sap: "Sắp diễn ra", dang: "Đang diễn ra", het: "Đã kết thúc" };
+  const ngayVN = vn().toISOString().slice(0, 10);
+  $$("[data-uu-dai]").forEach((el) => {
+    const tt = ngayVN < el.dataset.batDau ? "sap" : ngayVN > el.dataset.ketThuc ? "het" : "dang";
+    if (tt === "het" && el.hasAttribute("data-an-khi-het")) { el.hidden = true; return; }
+    const nhan = $(".uu-dai__tt", el);
+    if (!nhan) return;
+    nhan.textContent = TT_UU_DAI[tt];
+    nhan.className = "uu-dai__tt is-" + tt;
+    nhan.hidden = false;
+  });
+  const khoiUuDai = $("#uu-dai");
+  if (khoiUuDai && !$$(".uu-dai", khoiUuDai).some((x) => !x.hidden)) khoiUuDai.hidden = true;
+
   /* ---------- Form đặt bàn (cùng API /api/dat-ban với trang /dat-ban/) ---------- */
   const form = $("#form-dat-ban");
   if (!form) return;
