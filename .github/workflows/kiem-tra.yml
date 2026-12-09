@@ -1,0 +1,29 @@
+# Kiểm tra tự động cho mỗi PR và mỗi lần main có code mới: lint, 80+ bài kiểm tra, build.
+# Cloudflare chỉ build để đưa web lên, không chạy bài kiểm tra; file này là hàng rào đó.
+# Quy trình đưa web lên: xem AGENTS.md.
+name: Kiểm tra
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: kiem-tra-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kiem-tra:
+    name: Kiểm tra
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
